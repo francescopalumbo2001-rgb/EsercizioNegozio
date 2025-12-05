@@ -1,16 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace ConsoleApp2
 {
-    interface iCrud
+    public interface iCrud
     {
         string createProdotto(Prodotto p);
-        string updateProdotto(Prodotto pr);
-        string deleteProdotto(Prodotto p);
         List<Prodotto> viewAll();
-
+        string updateProdotto(Prodotto p);
+        string deleteProdotto(Prodotto p);
     }
-
 }

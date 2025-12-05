@@ -1,87 +1,88 @@
 ﻿using System;
-using ConsoleApp2;
-using Microsoft.Data.SqlClient;
+using System.Collections.Generic;
 
-namespace MyApp
+namespace ConsoleApp2
 {
     internal class Program
     {
-
         static void Main(string[] args)
         {
-            
-            bool running = true;
             MainView mw = new MainView();
             Pcrud pcrud = new Pcrud();
             CCrud cCrud = new CCrud();
-            while (running)
+
+            while (true)
             {
                 mw.visualizzaMenù();
-                int scelta = mw.LeggiIntero("inserisci la scelta:");
-                string msg;
+                int scelta = mw.LeggiIntero("Scegli un'opzione: ");
 
-                switch (scelta)
+                try
                 {
-                    case 1:
-                        
-                        Prodotto newp = new Prodotto(); 
-                        newp = mw.CreateProdotto(newp); 
-                         msg = pcrud.createProdotto(newp); 
-                        mw.LeggiStringa(msg);
-                        break;
-                    case 2:
-                        
-                        List<Prodotto> list = pcrud.viewAll();
-                        mw.ViewAll(list);
-                        break;
-                    case 3:
-                        
-                        List<Prodotto> list1 = pcrud.viewAll();
-                        mw.ViewAll(list1);
-                        mw.selezionaId(pcrud);
-                        break;
-                    case 4:
-                        
-                        List<Prodotto> list2 = pcrud.viewAll();
-                        mw.ViewAll(list2);
-                        Prodotto pr = mw.selezionaId(pcrud);
-                        Prodotto prm = mw.modificaProdotto(pr);
-                        msg = pcrud.updateProdotto(prm);
-                        mw.LeggiStringa(msg);
-                        break;
-                    case 5:
-                        
-                        List<Prodotto> list3 = pcrud.viewAll();
-                        mw.ViewAll(list3);
-                        Prodotto p = mw.selezionaId(pcrud);
-                        msg = pcrud.deleteProdotto(p);
-                        mw.LeggiStringa(msg);
-                        break;
-                    case 6:
-                        
-                        Categoria categoria = new Categoria();
-                        categoria = mw.CreateCategoria(categoria);
-                        msg = cCrud.createCategoria(categoria);
-                        mw.LeggiStringa(msg);
-                        break;
-                    case 7:
-                        //mostra tutte le categorie
+                    switch (scelta)
+                    {
+                        case 1:
+                            var newp = mw.CreateProdotto(new Prodotto());
+                            mw.LeggiStringa(pcrud.createProdotto(newp));
+                            break;
 
-                        break;
-                    case 8:
-                        //ricerca una categoria per Id
-                        break;
-                    case 9:
-                        //modifica una categoria
-                        break;
-                    case 10:
-                        //elimina una categoria
-                        break;
+                        case 2:
+                            mw.ViewAll(pcrud.viewAll());
+                            break;
 
+                        case 3:
+                            mw.ViewAll(pcrud.viewAll());
+                            mw.selezionaId(pcrud);
+                            break;
 
-                    default:
-                        mw.LeggiStringa("Scelta non valida..");
-                        break;
+                        case 4:
+                            var pr = mw.selezionaId(pcrud);
+                            var prm = mw.modificaProdotto(pr);
+                            mw.LeggiStringa(pcrud.updateProdotto(prm));
+                            break;
+
+                        case 5:
+                            var p = mw.selezionaId(pcrud);
+                            mw.LeggiStringa(pcrud.deleteProdotto(p));
+                            break;
+
+                        case 6:
+                            var categoria = mw.CreateCategoria(new Categoria());
+                            mw.LeggiStringa(cCrud.createCategoria(categoria));
+                            break;
+
+                        case 7:
+                            mw.ViewAllCategorie(cCrud.viewAll());
+                            break;
+
+                        case 8:
+                            var cat = mw.selezionaCategoriaId(cCrud);
+                            Console.WriteLine(cat.ToString());
+                            break;
+
+                        case 9:
+                            var cm = mw.selezionaCategoriaId(cCrud);
+                            cm = mw.ModificaCategoria(cm);
+                            mw.LeggiStringa(cCrud.updateCategoria(cm));
+                            break;
+
+                        case 10:
+                            var cd = mw.selezionaCategoriaId(cCrud);
+                            mw.LeggiStringa(cCrud.deleteCategoria(cd));
+                            break;
+
+                        case 11:
+                            mw.ScritturaFile(pcrud.viewAll());
+                            mw.LeggiStringa("File esportato correttamente.");
+                            break;
+
+                        default:
+                            Console.WriteLine("Scelta non valida.");
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Errore: " + ex.Message);
                 }
             }
         }

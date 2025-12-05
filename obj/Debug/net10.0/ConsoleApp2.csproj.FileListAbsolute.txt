@@ -190,3 +190,4 @@ F:\12-03-25\pomeriggio\ConsoleApp2\ConsoleApp2\obj\Debug\net10.0\refint\ConsoleA
 F:\12-03-25\pomeriggio\ConsoleApp2\ConsoleApp2\obj\Debug\net10.0\ConsoleApp2.pdb
 F:\12-03-25\pomeriggio\ConsoleApp2\ConsoleApp2\obj\Debug\net10.0\ConsoleApp2.genruntimeconfig.cache
 F:\12-03-25\pomeriggio\ConsoleApp2\ConsoleApp2\obj\Debug\net10.0\ref\ConsoleApp2.dll
+F:\12-03-25\pomeriggio\ConsoleApp2\ConsoleApp2\obj\Debug\net10.0\ConsoleApp2.sourcelink.json
